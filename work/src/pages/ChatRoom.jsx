@@ -228,9 +228,16 @@ export default function ChatRoom() {
   // 방을 옮기거나 화면을 떠나면 들고 있던 그림도 버린다
   useEffect(() => dropPend, [id, dropPend])
 
+  /* 메일 알림방은 **읽기만** 한다 (지은님 2026-11-24).
+     메일이 왔다고 알려 주는 방이고, 대화는 공용 대화방에서 한다.
+     여기에 글을 쓰면 알림 사이에 섞여 둘 다 읽기 어렵고, 재직자 전원이 보는 방이라
+     둘이 나눌 이야기가 전원에게 간다.
+     ⚠️ 입력칸을 숨기는 것으로 끝내지 않는다 — 붙여넣기·끌어다 놓기·스티커까지 다 막는다. */
+  const readOnlyFeed = !!mailFeed(room)
+
   async function go(e) {
     e?.preventDefault()
-    if (busy) return
+    if (busy || readOnlyFeed) return
     /* 들고 있는 파일이 있으면 **파일 먼저 차례로**, 적어 둔 글이 있으면 이어서 보낸다.
        ⚠️ 한 장이 실패해도 **이미 올라간 것은 되돌리지 않는다.** 어디까지 갔는지 알려 주고
           남은 것만 그대로 들고 있는다 — 다시 '보내기' 를 누르면 이어서 올라간다. */
@@ -257,7 +264,7 @@ export default function ChatRoom() {
 
   /* 스티커. 보냈으면 true — 고르는 판이 그때 닫힌다. */
   async function sendMascot(assetId) {
-    if (busy) return false
+    if (busy || readOnlyFeed) return false
     setBusy(true); setErr('')
     let ok = false
     try { await sendText(id, userId, mascotText(assetId)); ok = true } catch (x) { setErr(x.message) }
@@ -275,6 +282,7 @@ export default function ChatRoom() {
         '보내기' 를 눌러야 올라간다(지은님 2026-10-26: 실수로 보내진다).
      글을 붙여넣을 때는 clipboardData.files 가 비어 있어서 그대로 글이 들어간다. */
   function paste(e) {
+    if (readOnlyFeed) return
     const files = e.clipboardData?.files
     if (!files?.length) return
     e.preventDefault()
@@ -287,6 +295,7 @@ export default function ChatRoom() {
      ⚠️ 안쪽 것 위를 지날 때마다 dragleave 가 와서 테두리가 깜빡인다. 깊이를 세서 막는다. */
   const depth = useRef(0)
   function dragIn(e) {
+    if (readOnlyFeed) return
     if (!Array.from(e.dataTransfer?.types || []).includes('Files')) return
     depth.current++
     setOver(true)
@@ -296,11 +305,13 @@ export default function ChatRoom() {
     if (depth.current === 0) setOver(false)
   }
   function dragOver(e) {
+    if (readOnlyFeed) return
     if (!Array.from(e.dataTransfer?.types || []).includes('Files')) return
     e.preventDefault()
     e.dataTransfer.dropEffect = 'copy'
   }
   function drop(e) {
+    if (readOnlyFeed) return
     if (!e.dataTransfer?.files?.length) return
     e.preventDefault()
     depth.current = 0
@@ -464,6 +475,13 @@ export default function ChatRoom() {
       </div>
 
       <div className="chat-foot">
+      {readOnlyFeed ? (
+        <p className="feed-readonly">
+          메일이 왔다고 알려 주는 방이에요. 여기에는 글을 쓸 수 없습니다.
+          {' '}대화는 <Link to="/chat">대화방</Link>에서 해 주세요.
+        </p>
+      ) : (
+      <>
       <ErrorBox>{err}</ErrorBox>
 
       {/* 들고 있지만 아직 안 보낸 파일들 — 보내기를 눌러야 올라간다 */}
@@ -513,6 +531,8 @@ export default function ChatRoom() {
         <button className="btn primary" disabled={busy || (!pends.length && !text.trim())}>보내기</button>
       </form>
       <p className="hint">Enter 로 보내고, Shift+Enter 로 줄을 바꿔요. 사진·파일은 Ctrl+V 로 붙여 넣거나 이 방으로 끌어다 놓으면 돼요 — 한 번에 {MAX_CHAT_FILES}개까지, 보내기를 눌러야 올라가요.</p>
+      </>
+      )}
       </div>
     </div>
   )

@@ -1603,3 +1603,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 /* 되돌리기 칸 — 읽기만 하는 자리라 **빨간 상자를 쓰지 않는다**(.danger-zone).
    늘 빨가면 진짜 위험한 자리가 안 보인다. 경고는 아래 글(.warn)에 둔다. */
 .restore-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); }
+
+/* 메일 알림방은 읽기만 한다 — 입력칸 자리에 안내만 둔다 (지은님 2026-11-24) */
+.feed-readonly {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.feed-readonly a { color: var(--ink); font-weight: 600; }
