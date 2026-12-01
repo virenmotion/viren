@@ -279,6 +279,19 @@ for (const p of projects) pages.push(detailPage(p))
    ⚠️ 공개로 바꾸면 이 페이지는 자동으로 noindex가 빠지고 사이트맵에 들어간다. */
 for (const p of hiddenProjects) pages.push(detailPage(p, true))
 
+/* 관리자 로그인 화면 — noindex 로 굽는다. 없는 주소에 진짜 404 를 주려고 vercel.json 의
+   catch-all rewrite 를 걷었기 때문에, /admin 도 자기 파일이 있어야 200 으로 열린다.
+   내용은 로그인 틀(껍데기)뿐이고 데이터는 로그인 뒤에야 불러온다. */
+pages.push({
+  title: `관리자 | ${BRAND}`,
+  description: '바이렌(VIREN) 홈페이지 관리자 화면입니다.',
+  path: '/admin',
+  noindex: true,
+  noscript: `      <h1>관리자</h1>
+      <p>이 화면은 자바스크립트가 필요합니다.</p>
+      ${NAV}`,
+})
+
 for (const page of pages) {
   const html = buildPage(tpl, {
     title: page.title,
@@ -293,6 +306,9 @@ for (const page of pages) {
 }
 
 /* SPA 폴백 전용 404 껍데기 — `dist/404.html`.
+
+   [2026-12-01 변경] vercel.json 의 catch-all rewrite 를 걷었다. 이제 없는 주소는 Vercel 이
+   이 파일을 **404 상태코드**로 응답한다(정적 배포의 기본 동작). 아래는 rewrite 시절 설명이다.
 
    왜 필요한가: vercel.json 의 catch-all rewrite 가 **없는 주소**를 전부 이 파일로 보낸다.
    예전에는 `/index.html`(=홈)로 보냈는데, 홈은 당연히 `index, follow` 라서

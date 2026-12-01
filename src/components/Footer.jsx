@@ -18,7 +18,7 @@ export default function Footer() {
           </p>
         </div>
         <div className="social-col">
-          <h5>Social</h5>
+          <p className="foot-title">Social</p>
           <ul>
             {SOCIAL.map((s) => (
               <li key={s.label}><SocialLink s={s} /></li>

@@ -59,8 +59,8 @@ export default function Hero({ ready }) {
           initial={{ opacity: 0 }}
           animate={ready ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.95 }}
-          aria-label="Memorable Scenes"
         >
+          <span className="sr-only">Memorable Scenes</span>
           {WORDS.map((w, wi) => (
             <span className={`word${wi === active ? ' on' : ''}`} key={w} aria-hidden="true">
               {[...w].map((c, i) => (
