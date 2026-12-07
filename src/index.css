@@ -625,6 +625,8 @@ section{padding:clamp(90px,13vh,170px) var(--pad);position:relative}
 /* 왼쪽 라벨 — 포인트컬러 + 굵게 */
 .wb-c-ko{font-size:clamp(16px,1.75vw,23px);font-weight:700;line-height:1.55;color:var(--accent);
   letter-spacing:-.01em;white-space:pre-line;word-break:keep-all}
+/* 둘째 줄부터 = 콘텐츠 주제 — 컨셉명(첫 줄)보다 작게 */
+.wb-c-topic{display:block;margin-top:.35em;font-size:clamp(14px,1.3vw,18px);line-height:1.6}
 .wb-c-en{font-size:clamp(13px,1.05vw,15px);line-height:1.85;color:var(--muted);
   letter-spacing:.01em;white-space:pre-line;word-break:keep-all;text-align:left}
 /* 모바일 — 균등 다열은 폭이 부족해 세로로 쌓는다 */

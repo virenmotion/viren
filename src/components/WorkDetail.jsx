@@ -104,13 +104,25 @@ function BlockBody({ b }) {
       .split(/\n\s*\n/)
       .map((s) => s.replace(/\s+$/, '').replace(/^\s+/, ''))
       .filter(Boolean)
+    /* 왼쪽 글: 첫 줄 = 컨셉명, 둘째 줄부터 = 콘텐츠 주제(더 작은 글씨). 2026-12-07 지은님 — 모든 프로젝트 공통 */
+    const koText = String(b.body || '')
+    const nl = koText.indexOf('\n')
+    const concept = (nl < 0 ? koText : koText.slice(0, nl)).trim()
+    const topic = nl < 0 ? '' : koText.slice(nl + 1).trim()
     return (
       <div className="wb-center">
         {b.heading && <h3 className="wb-c-title">{b.heading}</h3>}
         {(b.body || rightParas.length > 0) && (
           /* 왼쪽 1칸 + 문단 수만큼의 칸을 균등 분할 → 문단이 늘어도 각 칸 폭이 같다 */
           <div className="wb-c-cols" style={{ '--cols': 1 + Math.max(rightParas.length, 1) }}>
-            <div className="wb-c-left">{b.body && <p className="wb-c-ko">{b.body}</p>}</div>
+            <div className="wb-c-left">
+              {(concept || topic) && (
+                <p className="wb-c-ko">
+                  {concept}
+                  {topic && <span className="wb-c-topic">{topic}</span>}
+                </p>
+              )}
+            </div>
             <div className="wb-c-right">
               {rightParas.map((p, i) => <p className="wb-c-en" key={i}>{p}</p>)}
             </div>
