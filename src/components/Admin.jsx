@@ -583,7 +583,7 @@ ${ffmpegHint(file.name)}`)
               {b.type === 'center' && (
                 <>
                   <input placeholder="제목 (가운데 표시)" value={b.heading || ''} onChange={(e) => updateBlock(i, { heading: e.target.value })} />
-                  <textarea rows={3} placeholder={'왼쪽 텍스트 (좌측정렬)\n\nEnter를 치면 그 자리에서 줄이 바뀝니다\n예) TRACE OF TIME\n    — 풍경에 새겨진 시간'} value={b.body || ''} onChange={(e) => updateBlock(i, { body: e.target.value })} />
+                  <textarea rows={3} placeholder={'왼쪽 텍스트 (좌측정렬)\n\n첫 줄 = 컨셉명, Enter 뒤 둘째 줄부터 = 콘텐츠 주제(작은 글씨)\n/ 를 넣으면 글씨 크기는 그대로 줄만 바뀝니다\n예) 바위에 새긴 뜻\n    바위에 남겨진 선비의 정신을 / 빛의 서체로 깨우다'} value={b.body || ''} onChange={(e) => updateBlock(i, { body: e.target.value })} />
                   <textarea rows={5} placeholder={'오른쪽 텍스트 (우측정렬)\n\n빈 줄로 문단을 나누면 가로로 나란히 배치됩니다\n\n첫 번째 문단\n\n두 번째 문단\n\n세 번째 문단'} value={b.bodyEn || ''} onChange={(e) => updateBlock(i, { bodyEn: e.target.value })} />
                   <span className="adm-hint">
                     왼쪽·오른쪽 텍스트는 같은 높이에서 나란히 표시됩니다 (모바일에선 세로로 쌓임)<br />

@@ -104,11 +104,13 @@ function BlockBody({ b }) {
       .split(/\n\s*\n/)
       .map((s) => s.replace(/\s+$/, '').replace(/^\s+/, ''))
       .filter(Boolean)
-    /* 왼쪽 글: 첫 줄 = 컨셉명, 둘째 줄부터 = 콘텐츠 주제(더 작은 글씨). 2026-12-07 지은님 — 모든 프로젝트 공통 */
+    /* 왼쪽 글: 첫 줄 = 컨셉명, 둘째 줄부터 = 콘텐츠 주제(더 작은 글씨). 2026-12-07 지은님 — 모든 프로젝트 공통.
+       / 는 글씨 크기는 그대로 두고 그 자리에서 줄만 바꾼다(특징 카드와 같은 규칙). */
     const koText = String(b.body || '')
     const nl = koText.indexOf('\n')
-    const concept = (nl < 0 ? koText : koText.slice(0, nl)).trim()
-    const topic = nl < 0 ? '' : koText.slice(nl + 1).trim()
+    const slashBreak = (s) => s.split('/').map((t) => t.trim()).filter(Boolean).join('\n')
+    const concept = slashBreak(nl < 0 ? koText : koText.slice(0, nl))
+    const topic = nl < 0 ? '' : slashBreak(koText.slice(nl + 1))
     return (
       <div className="wb-center">
         {b.heading && <h3 className="wb-c-title">{b.heading}</h3>}
